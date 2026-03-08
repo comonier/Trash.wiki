@@ -1,21 +1,23 @@
-# Technical Logic & Data Management
+# ⚙️ Technical Logic & Data Management (v1.1)
 <br>
 
-This page explains how the plugin handles item blocking and where your server data is stored.
+This page explains how the plugin handles item blocking and how data is managed to ensure peak performance.
 <br>
 
-### 🛡️ Anti-AutoLoot Logic
-Trash uses a **High-Performance Background Task** (running every 5 ticks). 
+### 🛡️ Human Dispenser Logic (New in 1.1)
+Trash now uses a **High-Priority Event Interceptor** (`EntityPickupItemEvent`) instead of background tasks. 
 <br>
-Unlike standard event-based plugins, this task scans player inventories to remove filtered items that were "forced" inside by mob-kill loot systems or direct-add commands.
+**Mechanism:** When a player attempts to pick up a filtered item, the plugin cancels the event, sets a 40-tick pickup delay, and applies a **Velocity Vector** to the item. 
+<br>
+**Result:** The item is physically "ejected" away with a dispenser sound, preventing it from ever entering the inventory. This is 100% safer than the old deletion method.
 <br>
 
-### 📁 Data Storage
+### 📁 Data Storage & Persistence
 Player preferences and filters are stored in individual YAML files using the player's **UUID**.
 <br>
 **Location:** `plugins/Trash/data/<UUID>.yml`
 <br>
-**Persistence:** Data is loaded when the player joins and saved whenever they close the filter GUI or leave the server.
+**Persistence:** Data is loaded when the player joins and saved whenever they close the filter GUI, leave the server, or use `/trash reload`.
 <br>
 
 ---
@@ -23,19 +25,21 @@ Player preferences and filters are stored in individual YAML files using the pla
 ### 📜 Destruction Logs (Lava)
 Every item destroyed via the `/lava` command is logged for administrative audit.
 <br>
-**Location:** `plugins/Trash/logs/<DD-MM-YYYY>.log`
+**Location:** `plugins/Trash/logs/<YYYY-MM-DD>.log`
 <br>
 
 ### 🧹 Automatic Purge
 To save disk space, the plugin automatically scans the logs folder on startup. 
 <br>
-**Rule:** Any log file older than **5 days** is permanently deleted.
+**Rule:** Any log file older than **7 days** is permanently deleted (updated from 5 days).
 <br>
 
 ### ⚙️ Performance Impact
-│➜ **Asynchronous Tasks:** Most data saving operations are handled without blocking the main server thread.
+│➜ **Event-Based:** No more background tasks. The plugin only works when an item is actually touched, ensuring **0.0ms** tick impact when idle.
 <br>
-│➜ **Efficient Sets:** Item filtering uses HashSets for O(1) complexity, ensuring zero lag even with 54 items in the filter.
+│➜ **Safe Layouts:** Slot positions are preserved using integer mapping, preventing inventory "scrambling" during data save/load.
+<br>
+│➜ **Asynchronous Message Handling:** Complex messages and logs are processed without blocking the main server thread.
 <br>
 
 [[Back to Home|Home]]
