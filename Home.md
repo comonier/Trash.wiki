@@ -11,11 +11,6 @@ This wiki contains everything you need to set up and manage the plugin.
 <br>
 │➜ [[Technical-Logic-&-Logs]]
 <br>
-### Quick Navigation
-│➜ [[Commands-&-Permissions]]
-<br>
-│➜ [[Configuration-&-Messages]]
-<br>
 │➜ [[FAQ-&-Troubleshooting]]
 <br>
 
