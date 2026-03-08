@@ -1,36 +1,49 @@
-# Detailed Command List
+# 📖 Detailed Command List (v1.1 Update)
 <br>
 
-### │➜ /trash
+### │➜ /trash (or /lixo)
 **Description:** Opens your personal 54-slot filter GUI.
 <br>
-**Note:** Items placed here will be blocked from entering your inventory.
+**Human Dispenser:** Items matching those in this GUI will be physically ejected away from you with a dispenser sound effect.
+<br>
+**Persistence:** Slot positions are strictly saved and won't be scrambled on reloads.
 <br>
 
-### │➜ /trash notify (or /lixo aviso)
-**Description:** Toggles block messages in chat.
+### │➜ /to
+**Description:** Toggles **YOUR OWN** block notifications.
 <br>
-**Persistence:** Saved per-player in the database.
+**Persistence:** Saved per-player in the UUID database.
+<br>
+
+### │➜ /ta
+**Description:** Toggles **OTHERS'** block notifications (nearby players).
+<br>
+**Persistence:** Saved per-player in the UUID database.
 <br>
 
 ### │➜ /trash reload
 **Permission:** trash.admin
 <br>
-**Description:** Reloads config.yml and all message files.
+**Description:** Saves all online player data and reloads config.yml and message files.
 <br>
 
 ### │➜ /lava
-**Description:** Starts the 30s confirmation window.
+**Description:** Starts the confirmation process for permanent item disposal.
 <br>
-**Security:** You must type "YES" or "SIM" in chat to open the 27-slot disposal menu.
+**Security:** You must type **"YES"** or **"SIM"** in chat to open the 27-slot incineration menu.
 <br>
 
 ---
 
-### Permissions
-│➜ **trash.admin**: Allows reloading and managing the plugin.
+### 🛡️ Permissions
+│➜ **trash.admin**: Master access to reload settings and manage the administrative core.
 <br>
-│➜ **trash.bypass**: (Disabled by default) Admin access to bypass filters.
+│➜ **trash.user**: (Default) Access to basic filter and lava commands.
 <br>
+
+---
+
+### ⚠️ Update Notice
+**IMPORTANT:** When upgrading to 1.1, the command `/trash aviso` was replaced by the more precise `/to` and `/ta` system for better notification control.
 
 [[Back to Home|Home]]
