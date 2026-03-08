@@ -1,6 +1,6 @@
 # Welcome to the Trash Wiki! 🗑️
 
-Trash is a professional inventory management solution for Minecraft 1.21.1.
+Trash is a professional inventory management solution for Minecraft 1.21.1 and Java 21.
 This wiki contains everything you need to set up and manage the plugin.
 <br>
 
@@ -13,8 +13,9 @@ This wiki contains everything you need to set up and manage the plugin.
 <br>
 
 ### Main Purpose
-The plugin was designed to block unwanted mob drops (via Ground or Auto-Loot)
-while providing a safe incineration system via /lava.
+The plugin was designed to block unwanted mob drops using the **Human Dispenser** mechanic, 
+ejecting filtered items away from the player while providing a high-safety incineration 
+system via the `/lava` command.
 <br>
 
-Developed with ❤️ by Comonier
+Developed with ❤️ by **Comonier**
