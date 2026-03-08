@@ -1,4 +1,4 @@
-# Plugin Customization
+# 🛠️ Plugin Customization (v1.1)
 <br>
 
 The plugin automatically generates localization files on the first run.
@@ -19,9 +19,16 @@ The plugin automatically generates localization files on the first run.
 <br>
 
 ### Placeholders
-│➜ `%item`: Used in block messages to show the material name.
+│➜ `%item`: Displays the material name of the blocked or destroyed item.
 <br>
-│➜ `%date`: Used in lava logs and messages to show the timestamp.
+│➜ `%player`: Displays the name of the player who blocked the item (used in notification messages).
 <br>
+│➜ `%date`: Displays the timestamp in incineration messages and logs.
+<br>
+
+---
+
+### ⚠️ Localization Note
+**IMPORTANT:** Version 1.1 introduced new keys for specialized notifications (`blocked-msg-self` and `blocked-msg-others`). If you are upgrading, you must **delete** your old message files to allow the plugin to generate the new ones with full support for these placeholders.
 
 [[Back to Home|Home]]
