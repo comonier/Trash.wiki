@@ -1,4 +1,11 @@
-# 📖 Detailed Command List (v1.1 Update)
+# 📖 Detailed Command List (v1.2 Update)
+
+Removed filter feature 
+Keep only /lava to remove trashs itens
+Add /lixo and trash as /lava aliases
+
+
+# 📖 Detailed Command List (v1.1 Update) OLD VERSIONS
 <br>
 
 ### │➜ /trash (or /lixo)
